@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="White circular brush mark crossed by a red slash">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 82 A48 48 0 1 1 105 79" stroke="#303030" stroke-width="9"/>
+    <path d="M20 82 A48 48 0 1 1 105 79" stroke="#f5f5f5" stroke-width="5.5"/>
+    <path d="M28 78 A40 40 0 1 1 98 76" stroke="#a7a7a7" stroke-width="2"/>
+    <path d="M5 113 L125 19" stroke="#303030" stroke-width="7"/>
+    <path d="M5 113 L125 19" stroke="#f5f5f5" stroke-width="3.5"/>
+    <path d="M57 72 L125 19" stroke="#b80012" stroke-width="6"/>
+    <path d="M57 72 L125 19" stroke="#ed1024" stroke-width="3.5"/>
+  </g>
+</svg>

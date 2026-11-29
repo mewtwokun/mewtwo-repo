@@ -1,0 +1,1619 @@
+{
+  "name": "\ud835\udc74\ud835\udc86\ud835\udc98\ud835\udc95\ud835\udc98\ud835\udc90\u2661 Repo",
+  "description": "\ud835\udc74\ud835\udc86\ud835\udc98\ud835\udc95\ud835\udc98\ud835\udc90\u2661 community sources for Zangetsu. Third-party provider integrations; this repository does not host video files.",
+  "sources": [
+    {
+      "id": "jellyfin",
+      "name": "Jellyfin",
+      "version": "3.1.0",
+      "type": "movie",
+      "lang": "en",
+      "file": "providers/jellyfin.js",
+      "logo": "https://raw.githubusercontent.com/jellyfin/jellyfin-ux/master/logos/PNG-4x/jellyfin-icon--color-on-dark.png",
+      "nsfw": false,
+      "settings": [
+        {
+          "key": "serverUrl",
+          "label": "Server address",
+          "description": "Jellyfin server URL, including its base path. For AIOStreams, use the address ending in /jellyfin.",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "username",
+          "label": "Username",
+          "description": "Jellyfin username. For AIOStreams, use the configuration UUID or alias.",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "password",
+          "label": "Password",
+          "description": "Jellyfin password. For AIOStreams, use the configuration password (append /PIN only when required).",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "apiKey",
+          "label": "API key (optional)",
+          "description": "Alternative to username and password. Use only if you know the API key and account permissions are correct.",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "userId",
+          "label": "User ID (API key only)",
+          "description": "Only needed when the server cannot automatically identify a user from the API key.",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "libraryId",
+          "label": "Library ID (optional)",
+          "description": "Leave blank to show all accessible libraries. Set this only to restrict the source to one library.",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "pageSize",
+          "label": "Catalogue page size",
+          "description": "Number of titles requested per catalogue page.",
+          "type": "enum",
+          "default": "50",
+          "options": [
+            {
+              "value": "25",
+              "label": "25"
+            },
+            {
+              "value": "50",
+              "label": "50"
+            },
+            {
+              "value": "100",
+              "label": "100"
+            }
+          ]
+        },
+        {
+          "key": "maxStreamingBitrate",
+          "label": "Maximum streaming bitrate",
+          "description": "Maximum bitrate requested during playback negotiation.",
+          "type": "enum",
+          "default": "40000000",
+          "options": [
+            {
+              "value": "16000000",
+              "label": "16 Mbps"
+            },
+            {
+              "value": "25000000",
+              "label": "25 Mbps"
+            },
+            {
+              "value": "40000000",
+              "label": "40 Mbps"
+            },
+            {
+              "value": "80000000",
+              "label": "80 Mbps"
+            },
+            {
+              "value": "1000000000",
+              "label": "Device maximum"
+            }
+          ]
+        },
+        {
+          "key": "includeSubtitles",
+          "label": "Include external subtitles",
+          "description": "Include external subtitle tracks returned by the server.",
+          "type": "bool",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "aiostreams",
+      "name": "AIOStreams",
+      "version": "2.2.0",
+      "type": "movie",
+      "lang": "en",
+      "file": "providers/aiostreams.js",
+      "logo": "https://aiostreams.viren070.me/logo.png",
+      "nsfw": false,
+      "settings": [
+        {
+          "key": "manifestUrl",
+          "label": "AIOStreams Manifest URL (required)",
+          "description": "Personalized URL ending in /stremio/<id>/<config>/manifest.json.",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "userDataBase64",
+          "label": "Optional AIOStreams UserData (base64)",
+          "description": "Optional x-aiostreams-user-data value. When provided, it takes precedence over Basic authentication.",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "tmdbApiKey",
+          "label": "TMDB API key or Read Access Token (optional)",
+          "description": "Leave blank to use Zangetsu\u2019s built-in TMDB key. Or provide your own v3 API key or Read Access Token.",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "showP2P",
+          "label": "Show torrent / P2P streams",
+          "description": "Enable only if your Zangetsu player supports magnet links.",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "key": "maxConcurrentRequests",
+          "label": "Maximum concurrent requests",
+          "description": "Maximum simultaneous requests. Playback lookups move ahead of queued metadata requests.",
+          "type": "enum",
+          "default": "5",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 requests"
+            },
+            {
+              "value": "3",
+              "label": "3 requests"
+            },
+            {
+              "value": "4",
+              "label": "4 requests"
+            },
+            {
+              "value": "5",
+              "label": "5 requests"
+            }
+          ]
+        },
+        {
+          "key": "requestTimeoutMs",
+          "label": "TMDB request timeout",
+          "description": "Timeout for an individual TMDB metadata request.",
+          "type": "enum",
+          "default": "5000",
+          "options": [
+            {
+              "value": "3000",
+              "label": "3 seconds"
+            },
+            {
+              "value": "5000",
+              "label": "5 seconds"
+            },
+            {
+              "value": "7000",
+              "label": "7 seconds"
+            },
+            {
+              "value": "10000",
+              "label": "10 seconds"
+            }
+          ]
+        },
+        {
+          "key": "streamTimeoutMs",
+          "label": "AIOStreams request timeout",
+          "description": "Maximum wait for each AIOStreams stream search, including anime ID fallback searches.",
+          "type": "enum",
+          "default": "9000",
+          "options": [
+            {
+              "value": "4000",
+              "label": "4 seconds"
+            },
+            {
+              "value": "5000",
+              "label": "5 seconds"
+            },
+            {
+              "value": "7000",
+              "label": "7 seconds"
+            },
+            {
+              "value": "9000",
+              "label": "9 seconds"
+            }
+          ]
+        },
+        {
+          "key": "totalTimeoutMs",
+          "label": "Total stream lookup deadline",
+          "description": "Hard maximum wait for TMDB lookup, anime ID mapping, fallback searches, and waiting for a request slot.",
+          "type": "enum",
+          "default": "12000",
+          "options": [
+            {
+              "value": "5000",
+              "label": "5 seconds"
+            },
+            {
+              "value": "8000",
+              "label": "8 seconds"
+            },
+            {
+              "value": "10000",
+              "label": "10 seconds"
+            },
+            {
+              "value": "12000",
+              "label": "12 seconds"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tmdb-stremio",
+      "name": "TMDB + Stremio",
+      "version": "3.3.0",
+      "type": "movie",
+      "lang": "en",
+      "file": "providers/tmdb-stremio.js",
+      "logo": "https://www.google.com/s2/favicons?sz=256&domain=strem.io",
+      "nsfw": false,
+      "settings": [
+        {
+          "key": "tmdbApiKey",
+          "label": "TMDB API Key (optional; blank uses app default)",
+          "description": "Your personal TMDB v3 API key. Leave blank to use Zangetsu\u2019s built-in key. Sent only to TMDB.",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "addonUrls",
+          "label": "Streaming Add-on URLs (manifest URLs; comma/newline separated)",
+          "description": "Stremio-compatible add-on manifest URLs used to fetch playback streams. Keep each add-on\u2019s required URL path and token intact.",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "metadataAddonUrls",
+          "label": "Metadata Add-on URLs (manifest URLs; comma/newline separated)",
+          "description": "Optional separate add-ons for catalogue rows and title metadata. If blank, catalogue lookup falls back to Streaming Add-on URLs for backwards compatibility.",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "enableAddonCatalogs",
+          "label": "Use metadata add-on catalogues",
+          "description": "When enabled, browse catalogues from Metadata Add-on URLs and prefer their metadata for those titles. Disable to use TMDB catalogues only.",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "key": "showP2P",
+          "label": "Show torrent / P2P streams",
+          "description": "Allow magnet and infoHash results from configured add-ons. Enable only if the Zangetsu player supports torrent links.",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "key": "maxStreamsPerAddon",
+          "label": "Max streams per add-on (limit results from each add-on)",
+          "description": "Maximum number of streams considered per configured add-on.",
+          "type": "enum",
+          "default": "25",
+          "options": [
+            {
+              "value": "5",
+              "label": "5 streams"
+            },
+            {
+              "value": "10",
+              "label": "10 streams"
+            },
+            {
+              "value": "25",
+              "label": "25 streams"
+            },
+            {
+              "value": "50",
+              "label": "50 streams"
+            },
+            {
+              "value": "100",
+              "label": "100 streams"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tmdb-pencari",
+      "name": "TMDB + PencariMovie",
+      "version": "1.0.0",
+      "type": "movie",
+      "lang": "en",
+      "file": "providers/tmdb-pencari.js",
+      "logo": "https://www.google.com/s2/favicons?sz=256&domain=pencarimovie.com",
+      "nsfw": false,
+      "settings": [
+        {
+          "key": "tmdbApiKey",
+          "label": "TMDB API Key (optional; blank uses app default)",
+          "description": "Your personal TMDB v3 API key. Leave blank to use Zangetsu\u2019s built-in key. Sent only to TMDB.",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "pencariMovieServerUrl",
+          "label": "PencariMovie server manifest URL",
+          "description": "Defaults to the public PencariMovie server. You can replace it with your own tokenized /manifest.json URL.",
+          "type": "text",
+          "default": "https://stream.pencarimovie.com/66ff097863dedb7ccd8401d5ffe616f3/manifest.json"
+        },
+        {
+          "key": "maxStreamsPerAddon",
+          "label": "Max streams per add-on (limit results from each add-on)",
+          "description": "Maximum number of streams considered per configured PencariMovie server.",
+          "type": "enum",
+          "default": "25",
+          "options": [
+            {
+              "value": "5",
+              "label": "5 streams"
+            },
+            {
+              "value": "10",
+              "label": "10 streams"
+            },
+            {
+              "value": "25",
+              "label": "25 streams"
+            },
+            {
+              "value": "50",
+              "label": "50 streams"
+            },
+            {
+              "value": "100",
+              "label": "100 streams"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "animesuge",
+      "name": "AnimeSuge",
+      "version": "1.0.3",
+      "type": "anime",
+      "lang": "en",
+      "file": "providers/animesuge.js",
+      "logo": "https://www.google.com/s2/favicons?sz=256&domain=animesuge.cz",
+      "nsfw": false
+    },
+    {
+      "id": "anikoto",
+      "name": "AniKoto",
+      "version": "1.2.4",
+      "type": "anime",
+      "lang": "en",
+      "file": "providers/anikoto.js",
+      "logo": "https://www.google.com/s2/favicons?sz=256&domain=anikototv.to",
+      "nsfw": false
+    },
+    {
+      "id": "animesalt",
+      "name": "AnimeSalt",
+      "version": "1.0.3",
+      "type": "anime",
+      "lang": "hi",
+      "file": "providers/animesalt.js",
+      "logo": "https://www.google.com/s2/favicons?sz=256&domain=animesalt.to",
+      "nsfw": false
+    },
+    {
+      "id": "desidubanime",
+      "name": "DesiDub Anime",
+      "version": "1.0.1",
+      "type": "anime",
+      "lang": "hi",
+      "file": "providers/desidubanime.js",
+      "logo": "https://www.google.com/s2/favicons?sz=256&domain=desidubanime.me",
+      "nsfw": false
+    },
+    {
+      "id": "animeparadise",
+      "name": "AnimeParadise",
+      "version": "1.0.1",
+      "type": "anime",
+      "lang": "en",
+      "file": "providers/animeparadise.js",
+      "logo": "https://www.google.com/s2/favicons?sz=256&domain=animeparadise.moe",
+      "nsfw": false
+    },
+    {
+      "id": "anv",
+      "name": "AnV",
+      "version": "1.0.4",
+      "type": "anime",
+      "lang": "en",
+      "file": "providers/anv.js",
+      "logo": "https://www.google.com/s2/favicons?sz=256&domain=anv.to",
+      "nsfw": false
+    },
+    {
+      "id": "hianime",
+      "name": "HiAnime",
+      "version": "1.2.2",
+      "type": "anime",
+      "lang": "en",
+      "file": "providers/hianime.js",
+      "logo": "https://hianime.at/favicon.ico",
+      "nsfw": false
+    },
+    {
+      "id": "miruro",
+      "name": "Miruro",
+      "version": "1.0.1",
+      "type": "anime",
+      "lang": "en",
+      "file": "providers/miruro.js",
+      "logo": "https://www.google.com/s2/favicons?sz=256&domain=miruro.to",
+      "nsfw": false,
+      "settings": [
+        {
+          "key": "apiHosts",
+          "label": "API mirror URLs (comma or newline separated)",
+          "description": "Ordered JSON API endpoints. The provider automatically switches to the next host when a request is blocked, unavailable, times out, or returns an invalid response. Leave the defaults unless you run your own compatible API.",
+          "type": "text",
+          "default": "https://api.hiyori.tv\nhttps://miruro.zenos.my.id\nhttps://www.neoanime.tv"
+        },
+        {
+          "key": "providerOrder",
+          "label": "Streaming server priority",
+          "description": "Comma-separated server order. Servers missing from this list are still included after the listed servers. The same episode is retried on the next available server when a source fails.",
+          "type": "text",
+          "default": "bee,bonk,hop,kiwi,pewe,ally,nun,bun,twin,cog,moo,sun,knob,telli"
+        },
+        {
+          "key": "disabledProviders",
+          "label": "Disabled streaming servers",
+          "description": "Comma-separated server IDs to hide and skip. Leave blank to enable every server returned by the API.",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "audioMode",
+          "label": "Audio tracks",
+          "description": "Choose which episode tracks to display. Both keeps sub and dub when available.",
+          "type": "enum",
+          "default": "both",
+          "options": [
+            {
+              "value": "both",
+              "label": "Sub and dub"
+            },
+            {
+              "value": "sub",
+              "label": "Sub only"
+            },
+            {
+              "value": "dub",
+              "label": "Dub only"
+            }
+          ]
+        },
+        {
+          "key": "autoFallback",
+          "label": "Automatic server fallback",
+          "description": "Try the next available Miruro server when a selected server has no stream or returns an error.",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "key": "maxProviderAttempts",
+          "label": "Maximum server attempts per episode",
+          "description": "Limits how many different streaming servers are tried for one episode.",
+          "type": "enum",
+          "default": "8",
+          "options": [
+            {
+              "value": "3",
+              "label": "3 servers"
+            },
+            {
+              "value": "5",
+              "label": "5 servers"
+            },
+            {
+              "value": "8",
+              "label": "8 servers"
+            },
+            {
+              "value": "14",
+              "label": "All servers (14 max)"
+            }
+          ]
+        },
+        {
+          "key": "requestTimeoutMs",
+          "label": "API request timeout",
+          "description": "Maximum time for each API request before rotating to the next API host.",
+          "type": "enum",
+          "default": "8000",
+          "options": [
+            {
+              "value": "8000",
+              "label": "8 seconds"
+            },
+            {
+              "value": "15000",
+              "label": "15 seconds"
+            },
+            {
+              "value": "25000",
+              "label": "25 seconds"
+            }
+          ]
+        },
+        {
+          "key": "qualityPreference",
+          "label": "Preferred video quality",
+          "description": "Choose the preferred quality when the API returns multiple stream variants. Other qualities remain available as fallbacks.",
+          "type": "enum",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Automatic"
+            },
+            {
+              "value": "1080p",
+              "label": "1080p"
+            },
+            {
+              "value": "720p",
+              "label": "720p"
+            },
+            {
+              "value": "480p",
+              "label": "480p"
+            },
+            {
+              "value": "360p",
+              "label": "360p"
+            }
+          ]
+        },
+        {
+          "key": "homeSections",
+          "label": "Home sections (comma separated)",
+          "description": "Available sections: spotlight, trending, recent, popular, upcoming. Invalid or unavailable sections are skipped.",
+          "type": "text",
+          "default": "spotlight,trending,recent,popular"
+        },
+        {
+          "key": "showAdult",
+          "label": "Show adult catalogue entries",
+          "description": "Include results marked as adult by the metadata API.",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "key": "cacheSeconds",
+          "label": "Metadata and episode cache",
+          "description": "Short in-memory cache to avoid repeating identical API requests.",
+          "type": "enum",
+          "default": "120",
+          "options": [
+            {
+              "value": "0",
+              "label": "Disabled"
+            },
+            {
+              "value": "60",
+              "label": "1 minute"
+            },
+            {
+              "value": "120",
+              "label": "2 minutes"
+            },
+            {
+              "value": "300",
+              "label": "5 minutes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anichan",
+      "name": "AniChan",
+      "version": "1.0.1",
+      "type": "anime",
+      "lang": "en",
+      "file": "providers/anichan.js",
+      "logo": "https://www.google.com/s2/favicons?sz=256&domain=anichan.to",
+      "nsfw": false
+    },
+    {
+      "id": "hdhub4u",
+      "name": "HDHub4u",
+      "version": "1.2.4",
+      "type": "movie",
+      "lang": "hi",
+      "file": "providers/hdhub4u.js",
+      "logo": "https://new5.hdhub4u.cl/favicon.ico",
+      "nsfw": false
+    },
+    {
+      "id": "serenity-animekai",
+      "name": "AnimeKai (Unoriginal)",
+      "version": "0.2.9",
+      "type": "anime",
+      "lang": "en",
+      "file": "providers/serenity-animekai.js",
+      "logo": "https://animekaitv.to/favicon.ico",
+      "nsfw": false,
+      "settings": [
+        {
+          "key": "audioLanguage",
+          "label": "Audio language override",
+          "description": "Audio language override.",
+          "type": "enum",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "en",
+              "label": "English"
+            },
+            {
+              "value": "ja",
+              "label": "Japanese"
+            },
+            {
+              "value": "zh",
+              "label": "Chinese"
+            },
+            {
+              "value": "ko",
+              "label": "Korean"
+            },
+            {
+              "value": "hi",
+              "label": "Hindi"
+            },
+            {
+              "value": "es",
+              "label": "Spanish"
+            },
+            {
+              "value": "fr",
+              "label": "French"
+            },
+            {
+              "value": "de",
+              "label": "German"
+            },
+            {
+              "value": "pt",
+              "label": "Portuguese"
+            },
+            {
+              "value": "ru",
+              "label": "Russian"
+            },
+            {
+              "value": "ar",
+              "label": "Arabic"
+            }
+          ]
+        },
+        {
+          "key": "timeout",
+          "label": "Request timeout",
+          "description": "Request timeout.",
+          "type": "enum",
+          "default": "12000",
+          "options": [
+            {
+              "value": "8000",
+              "label": "8 seconds"
+            },
+            {
+              "value": "12000",
+              "label": "12 seconds"
+            }
+          ]
+        },
+        {
+          "key": "audio",
+          "label": "Episode audio",
+          "description": "Episode audio.",
+          "type": "enum",
+          "default": "both",
+          "options": [
+            {
+              "value": "both",
+              "label": "Sub and dub"
+            },
+            {
+              "value": "sub",
+              "label": "Sub only"
+            },
+            {
+              "value": "dub",
+              "label": "Dub only"
+            }
+          ]
+        },
+        {
+          "key": "subtitles",
+          "label": "Include subtitle tracks",
+          "description": "Whether to return subtitle tracks when available.",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "key": "homeOrder",
+          "label": "Home section order",
+          "description": "Home section order.",
+          "type": "enum",
+          "default": "popular",
+          "options": [
+            {
+              "value": "popular",
+              "label": "Popular"
+            },
+            {
+              "value": "latest",
+              "label": "Latest updates"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "serenity-aniwave",
+      "name": "AniWave (Unoriginal)",
+      "version": "0.2.9",
+      "type": "anime",
+      "lang": "en",
+      "file": "providers/serenity-aniwave.js",
+      "logo": "https://animewave.to/favicon.ico",
+      "nsfw": false,
+      "settings": [
+        {
+          "key": "audioLanguage",
+          "label": "Audio language override",
+          "description": "Audio language override.",
+          "type": "enum",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "en",
+              "label": "English"
+            },
+            {
+              "value": "ja",
+              "label": "Japanese"
+            },
+            {
+              "value": "zh",
+              "label": "Chinese"
+            },
+            {
+              "value": "ko",
+              "label": "Korean"
+            },
+            {
+              "value": "hi",
+              "label": "Hindi"
+            },
+            {
+              "value": "es",
+              "label": "Spanish"
+            },
+            {
+              "value": "fr",
+              "label": "French"
+            },
+            {
+              "value": "de",
+              "label": "German"
+            },
+            {
+              "value": "pt",
+              "label": "Portuguese"
+            },
+            {
+              "value": "ru",
+              "label": "Russian"
+            },
+            {
+              "value": "ar",
+              "label": "Arabic"
+            }
+          ]
+        },
+        {
+          "key": "timeout",
+          "label": "Request timeout",
+          "description": "Request timeout.",
+          "type": "enum",
+          "default": "12000",
+          "options": [
+            {
+              "value": "8000",
+              "label": "8 seconds"
+            },
+            {
+              "value": "12000",
+              "label": "12 seconds"
+            }
+          ]
+        },
+        {
+          "key": "audio",
+          "label": "Episode audio",
+          "description": "Episode audio.",
+          "type": "enum",
+          "default": "both",
+          "options": [
+            {
+              "value": "both",
+              "label": "Sub and dub"
+            },
+            {
+              "value": "sub",
+              "label": "Sub only"
+            },
+            {
+              "value": "dub",
+              "label": "Dub only"
+            }
+          ]
+        },
+        {
+          "key": "subtitles",
+          "label": "Include subtitle tracks",
+          "description": "Whether to return subtitle tracks when available.",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "key": "homeOrder",
+          "label": "Home section order",
+          "description": "Home section order.",
+          "type": "enum",
+          "default": "popular",
+          "options": [
+            {
+              "value": "popular",
+              "label": "Popular"
+            },
+            {
+              "value": "latest",
+              "label": "Latest updates"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "megaplay",
+      "name": "MegaPlay",
+      "version": "1.0.3",
+      "type": "anime",
+      "lang": "en",
+      "file": "providers/megaplay.js",
+      "logo": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png",
+      "nsfw": false
+    },
+    {
+      "id": "mmani",
+      "name": "MMani",
+      "version": "1.0.2",
+      "type": "anime",
+      "lang": "en",
+      "file": "providers/mmani.js",
+      "logo": "https://www.google.com/s2/favicons?sz=256&domain=mmani.com",
+      "nsfw": false
+    },
+    {
+      "id": "anizone",
+      "name": "AniZone",
+      "version": "1.0.3",
+      "type": "anime",
+      "lang": "en",
+      "file": "providers/anizone.js",
+      "logo": "https://www.google.com/s2/favicons?sz=256&domain=anizone.to",
+      "nsfw": false
+    },
+    {
+      "id": "rareanimes-streambeta",
+      "name": "RareAnimes",
+      "version": "1.0.5",
+      "type": "anime",
+      "lang": "hi",
+      "file": "providers/rareanimes.js",
+      "logo": "https://www.google.com/s2/favicons?sz=256&domain=rareanimes.mov",
+      "nsfw": false
+    },
+    {
+      "id": "zenkaii",
+      "name": "Zenkai Player",
+      "version": "1.4.1",
+      "type": "anime",
+      "lang": "en",
+      "file": "providers/zenkaii.js",
+      "logo": "https://www.google.com/s2/favicons?sz=256&domain=zenkaii.pages.dev",
+      "nsfw": false,
+      "settings": [
+        {
+          "key": "server",
+          "label": "Zenkai Player server",
+          "description": "Choose MegaPlay, VidStream, FlixCloud fallback, or native ACDN multi-audio playback (direct CDN with proxy fallback).",
+          "type": "enum",
+          "default": "megaplay",
+          "options": [
+            {
+              "value": "megaplay",
+              "label": "MegaPlay (HD-1)"
+            },
+            {
+              "value": "vidstream",
+              "label": "VidStream (HD-2)"
+            },
+            {
+              "value": "flixcloud",
+              "label": "FlixCloud (fallback)"
+            },
+            {
+              "value": "acdn",
+              "label": "ACDN (Multi-audio)"
+            }
+          ]
+        },
+        {
+          "key": "audio",
+          "label": "Preferred audio",
+          "description": "Preferred source category. ACDN returns a multi-audio HLS playlist.",
+          "type": "enum",
+          "default": "sub",
+          "options": [
+            {
+              "value": "sub",
+              "label": "SUB \u00b7 Original audio"
+            },
+            {
+              "value": "dub",
+              "label": "DUB \u00b7 English audio"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "animeonsen",
+      "name": "AnimeOnsen",
+      "version": "1.0.1",
+      "type": "anime",
+      "lang": "all",
+      "file": "providers/animeonsen.js",
+      "logo": "https://www.google.com/s2/favicons?sz=256&domain=animeonsen.xyz",
+      "nsfw": false,
+      "settings": [
+        {
+          "key": "requestTimeoutMs",
+          "label": "Request timeout",
+          "description": "Maximum wait for an individual AnimeOnsen API request.",
+          "type": "enum",
+          "default": "12000",
+          "options": [
+            {
+              "value": "6000",
+              "label": "6 seconds"
+            },
+            {
+              "value": "12000",
+              "label": "12 seconds"
+            },
+            {
+              "value": "18000",
+              "label": "18 seconds"
+            }
+          ]
+        },
+        {
+          "key": "homeLimit",
+          "label": "Home catalogue size",
+          "description": "Number of titles requested for the AnimeOnsen home row.",
+          "type": "enum",
+          "default": "30",
+          "options": [
+            {
+              "value": "15",
+              "label": "15 titles"
+            },
+            {
+              "value": "30",
+              "label": "30 titles"
+            },
+            {
+              "value": "50",
+              "label": "50 titles"
+            }
+          ]
+        },
+        {
+          "key": "includeSubtitles",
+          "label": "Include external subtitles",
+          "description": "Add AnimeOnsen ASS subtitle tracks to each episode when available.",
+          "type": "bool",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "animegg",
+      "name": "AnimeGG",
+      "version": "1.0.2",
+      "type": "anime",
+      "lang": "en",
+      "file": "providers/animegg.js",
+      "logo": "https://www.google.com/s2/favicons?sz=256&domain=animegg.org",
+      "nsfw": false,
+      "settings": [
+        {
+          "key": "audioMode",
+          "label": "Audio tracks",
+          "description": "Show both SUB and DUB when AnimeGG lists them, or filter to one track.",
+          "type": "enum",
+          "default": "both",
+          "options": [
+            {
+              "value": "both",
+              "label": "Sub and dub"
+            },
+            {
+              "value": "sub",
+              "label": "Sub only"
+            },
+            {
+              "value": "dub",
+              "label": "Dub only"
+            }
+          ]
+        },
+        {
+          "key": "requestTimeoutMs",
+          "label": "Request timeout",
+          "description": "Maximum wait for each AnimeGG catalogue or player request.",
+          "type": "enum",
+          "default": "12000",
+          "options": [
+            {
+              "value": "6000",
+              "label": "6 seconds"
+            },
+            {
+              "value": "12000",
+              "label": "12 seconds"
+            },
+            {
+              "value": "18000",
+              "label": "18 seconds"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "animeav1",
+      "name": "AnimeAV1",
+      "version": "1.0.1",
+      "type": "anime",
+      "lang": "es",
+      "file": "providers/animeav1.js",
+      "logo": "https://www.google.com/s2/favicons?sz=256&domain=animeav1.com",
+      "nsfw": false,
+      "settings": [
+        {
+          "key": "audioMode",
+          "label": "Audio tracks",
+          "description": "Show the Spanish subtitled version, the Latino dub, or both when AnimeAV1 lists them.",
+          "type": "enum",
+          "default": "both",
+          "options": [
+            {
+              "value": "both",
+              "label": "Sub and dub"
+            },
+            {
+              "value": "sub",
+              "label": "Sub only"
+            },
+            {
+              "value": "dub",
+              "label": "Dub only"
+            }
+          ]
+        },
+        {
+          "key": "requestTimeoutMs",
+          "label": "Request timeout",
+          "description": "Maximum wait for each AnimeAV1 page or embed request.",
+          "type": "enum",
+          "default": "12000",
+          "options": [
+            {
+              "value": "6000",
+              "label": "6 seconds"
+            },
+            {
+              "value": "12000",
+              "label": "12 seconds"
+            },
+            {
+              "value": "18000",
+              "label": "18 seconds"
+            }
+          ]
+        }
+      ]
+    },
+    {
+    "id": "cinestream",
+    "name": "CineStream",
+    "version": "1.2.0",
+    "type": "movie",
+    "lang": "en",
+    "file": "providers/cinestream.js",
+    "logo": "https://raw.githubusercontent.com/SaurabhKaperwan/CSX/master/CineStream/icon.png",
+    "nsfw": false,
+    "settings": [
+      {
+        "key": "enabledProviders",
+        "label": "Enabled providers",
+        "description": "Choose which CineStream providers run during playback. Disable slow or unwanted hosts here.",
+        "type": "multiEnum",
+        "default": [
+          "p_showbox",
+          "p_vidrock",
+          "p_moviebox",
+          "p_movieblast",
+          "p_fibwatch",
+          "p_allmovieland",
+          "p_hdhub4u",
+          "p_hexa",
+          "p_fshare",
+          "p_videasy",
+          "p_vaplayer",
+          "p_vidzee",
+          "p_peachify",
+          "p_vidfastpro",
+          "p_cinejoy",
+          "p_vidcore",
+          "p_av1encodes",
+          "p_castle",
+          "p_reanime",
+          "p_just4anime",
+          "p_zinkmovies",
+          "p_bollywood",
+          "p_vegamovies",
+          "p_rogmovies",
+          "p_bollyflix",
+          "p_topmovies",
+          "p_vidup",
+          "p_meowtv",
+          "p_moviesmod",
+          "p_movies4u",
+          "p_dudefilms",
+          "p_uhdmovies",
+          "p_moviesdrive",
+          "p_hindmoviez",
+          "p_4khdhub",
+          "p_primesrc",
+          "p_projectfreetv",
+          "p_mlsbd",
+          "p_levidia",
+          "p_animesalt",
+          "p_m4ufree",
+          "p_multimovies",
+          "p_akwam",
+          "p_rtally",
+          "p_asiaflix",
+          "p_skymovies",
+          "p_kisskh",
+          "p_onetouchtv",
+          "p_toonstream",
+          "p_anineko",
+          "p_animedao",
+          "p_anikoto",
+          "p_anikage",
+          "p_anidb",
+          "p_animetoshohttp",
+          "p_tokyoinsider",
+          "p_anizone",
+          "p_animekizz",
+          "p_anv",
+          "p_anipm",
+          "p_netnaija",
+          "p_hicine",
+          "p_wyziesubs"
+        ],
+        "options": [
+          {
+            "value": "p_showbox",
+            "label": "Showbox"
+          },
+          {
+            "value": "p_vidrock",
+            "label": "Vidrock"
+          },
+          {
+            "value": "p_moviebox",
+            "label": "Moviebox"
+          },
+          {
+            "value": "p_movieblast",
+            "label": "MovieBlast"
+          },
+          {
+            "value": "p_fibwatch",
+            "label": "Fibwatch"
+          },
+          {
+            "value": "p_allmovieland",
+            "label": "Allmovieland"
+          },
+          {
+            "value": "p_hdhub4u",
+            "label": "Hdhub4u"
+          },
+          {
+            "value": "p_hexa",
+            "label": "Hexa"
+          },
+          {
+            "value": "p_fshare",
+            "label": "Fshare"
+          },
+          {
+            "value": "p_videasy",
+            "label": "Videasy"
+          },
+          {
+            "value": "p_vaplayer",
+            "label": "VaPlayer"
+          },
+          {
+            "value": "p_vidzee",
+            "label": "Vidzee"
+          },
+          {
+            "value": "p_peachify",
+            "label": "Peachify"
+          },
+          {
+            "value": "p_vidfastpro",
+            "label": "VidFastPro"
+          },
+          {
+            "value": "p_cinejoy",
+            "label": "Cinejoy"
+          },
+          {
+            "value": "p_vidcore",
+            "label": "Vidcore"
+          },
+          {
+            "value": "p_av1encodes",
+            "label": "Av1encodes"
+          },
+          {
+            "value": "p_castle",
+            "label": "Castle"
+          },
+          {
+            "value": "p_reanime",
+            "label": "Reanime"
+          },
+          {
+            "value": "p_just4anime",
+            "label": "Just4Anime"
+          },
+          {
+            "value": "p_zinkmovies",
+            "label": "Zinkmovies"
+          },
+          {
+            "value": "p_bollywood",
+            "label": "Gramcinema"
+          },
+          {
+            "value": "p_vegamovies",
+            "label": "VegaMovies"
+          },
+          {
+            "value": "p_rogmovies",
+            "label": "RogMovies"
+          },
+          {
+            "value": "p_bollyflix",
+            "label": "Bollyflix"
+          },
+          {
+            "value": "p_topmovies",
+            "label": "TopMovies"
+          },
+          {
+            "value": "p_vidup",
+            "label": "Vidup"
+          },
+          {
+            "value": "p_meowtv",
+            "label": "Meowtv"
+          },
+          {
+            "value": "p_moviesmod",
+            "label": "Moviesmod"
+          },
+          {
+            "value": "p_movies4u",
+            "label": "Movies4u"
+          },
+          {
+            "value": "p_dudefilms",
+            "label": "Dudefilms"
+          },
+          {
+            "value": "p_uhdmovies",
+            "label": "UHDMovies"
+          },
+          {
+            "value": "p_moviesdrive",
+            "label": "MoviesDrive"
+          },
+          {
+            "value": "p_hindmoviez",
+            "label": "Hindmoviez"
+          },
+          {
+            "value": "p_4khdhub",
+            "label": "4KHDHub"
+          },
+          {
+            "value": "p_primesrc",
+            "label": "PrimeSrc"
+          },
+          {
+            "value": "p_projectfreetv",
+            "label": "ProjectFreeTV"
+          },
+          {
+            "value": "p_mlsbd",
+            "label": "Mlsbd"
+          },
+          {
+            "value": "p_levidia",
+            "label": "Levidia"
+          },
+          {
+            "value": "p_animesalt",
+            "label": "Animesalt"
+          },
+          {
+            "value": "p_m4ufree",
+            "label": "M4ufree"
+          },
+          {
+            "value": "p_multimovies",
+            "label": "Multimovies"
+          },
+          {
+            "value": "p_akwam",
+            "label": "Akwam"
+          },
+          {
+            "value": "p_rtally",
+            "label": "Rtally"
+          },
+          {
+            "value": "p_asiaflix",
+            "label": "Asiaflix"
+          },
+          {
+            "value": "p_skymovies",
+            "label": "SkyMovies"
+          },
+          {
+            "value": "p_kisskh",
+            "label": "KissKH"
+          },
+          {
+            "value": "p_onetouchtv",
+            "label": "Onetouchtv"
+          },
+          {
+            "value": "p_toonstream",
+            "label": "Toonstream"
+          },
+          {
+            "value": "p_anineko",
+            "label": "Anineko"
+          },
+          {
+            "value": "p_animedao",
+            "label": "Animedao"
+          },
+          {
+            "value": "p_anikoto",
+            "label": "Anikoto"
+          },
+          {
+            "value": "p_anikage",
+            "label": "Anikage"
+          },
+          {
+            "value": "p_anidb",
+            "label": "Anidb"
+          },
+          {
+            "value": "p_animetoshohttp",
+            "label": "AnimeToshoHttp"
+          },
+          {
+            "value": "p_tokyoinsider",
+            "label": "TokyoInsider"
+          },
+          {
+            "value": "p_anizone",
+            "label": "Anizone"
+          },
+          {
+            "value": "p_animekizz",
+            "label": "Animekizz"
+          },
+          {
+            "value": "p_anv",
+            "label": "Anv"
+          },
+          {
+            "value": "p_anipm",
+            "label": "AniPM"
+          },
+          {
+            "value": "p_netnaija",
+            "label": "NetNaija"
+          },
+          {
+            "value": "p_hicine",
+            "label": "HiCine"
+          },
+          {
+            "value": "p_wyziesubs",
+            "label": "Wyzie Subs"
+          }
+        ]
+      },
+      {
+        "key": "showboxToken",
+        "label": "Showbox / Febbox UI token",
+        "description": "Showbox / Febbox UI token. Copy the ui cookie value from febbox.com while logged in. Required for Showbox.",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "key": "wyzieSubsKey",
+        "label": "Wyzie Subs API key",
+        "description": "Wyzie Subs API key. Required for the Wyzie subtitle provider; get a free key from sub.wyzie.io.",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "key": "gramcinemaToken",
+        "label": "GramCinema bearer token",
+        "description": "GramCinema bearer token. Required for the Gramcinema (Bollywood) provider.",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "key": "tmdbApiKey",
+        "label": "TMDB API key (optional)",
+        "description": "Optional personal TMDB v3 API key. Leave blank to use the key Zangetsu injects.",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "key": "movieblastToken",
+        "label": "MovieBlast token",
+        "description": "MovieBlast token (build-time value in upstream). Leave blank to disable MovieBlast.",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "key": "movieblastApi",
+        "label": "MovieBlast API base",
+        "description": "MovieBlast API base URL (build-time value in upstream). Leave blank to disable MovieBlast.",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "key": "movieblastKey",
+        "label": "MovieBlast signing key",
+        "description": "MovieBlast signing key (build-time value in upstream). Leave blank to disable MovieBlast.",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "key": "castleKey",
+        "label": "Castle APK sign key",
+        "description": "Castle APK HMAC signing key (build-time value in upstream). Leave blank to disable Castle.",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "key": "concurrency",
+        "label": "Provider concurrency",
+        "description": "How many providers may resolve in parallel. Higher is faster but heavier on the phone.",
+        "type": "enum",
+        "default": "16",
+        "options": [
+          {
+            "value": "4",
+            "label": "4"
+          },
+          {
+            "value": "6",
+            "label": "6"
+          },
+          {
+            "value": "8",
+            "label": "8"
+          },
+          {
+            "value": "10",
+            "label": "10"
+          },
+          {
+            "value": "14",
+            "label": "14"
+          },
+          {
+            "value": "16",
+            "label": "16 (default)"
+          },
+          {
+            "value": "20",
+            "label": "20"
+          },
+          {
+            "value": "24",
+            "label": "24"
+          }
+        ]
+      },
+      {
+        "key": "includeDownloadLinks",
+        "label": "Include download-only links",
+        "description": "Also emit download-only links as streams when a provider exposes them.",
+        "type": "bool",
+        "default": false
+      }
+    ]
+  }
+]
+}
