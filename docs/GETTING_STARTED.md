@@ -26,7 +26,7 @@ Mewtwo Repo is not an app. It is a **collection of sources** that the Zangetsu a
 2. Paste this into **Manifest URL**:
 
    ```text
-   https://raw.githubusercontent.com/MewtwoOP1/Mewtwo-repo/main/index.json
+   https://raw.githubusercontent.com/mewtwokun/mewtwo-repo/main/index.json
    ```
 
 3. Leave **Custom name** blank unless you want to rename it, then save.

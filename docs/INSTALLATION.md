@@ -35,7 +35,7 @@ Pick `arm64-v8a` if you are unsure whether you have a 64-bit device; pick `unive
 The manifest is a single static file at the root of this repository. Copy it from the block below — it is the same URL used by every guide in this documentation.
 
 ```text
-https://raw.githubusercontent.com/MewtwoOP1/Mewtwo-repo/main/index.json
+https://raw.githubusercontent.com/mewtwokun/mewtwo-repo/main/index.json
 ```
 
 <details>
@@ -184,7 +184,7 @@ Android builds can also be told to update installed sources automatically at lau
 
 **Cause.** The most common reasons, in order:
 
-1. **The URL was truncated or edited.** It must be exactly `https://raw.githubusercontent.com/MewtwoOP1/Mewtwo-repo/main/index.json`.
+1. **The URL was truncated or edited.** It must be exactly `https://raw.githubusercontent.com/mewtwokun/mewtwo-repo/main/index.json`.
 2. **A provider file URL was pasted instead of the manifest.** A `providers/*.js` URL is one source, not a repository.
 3. **The device has no network access to `raw.githubusercontent.com`.** Some networks and DNS configurations block it. Test the URL in the device's browser first.
 4. **The app was never given network permission**, or a restrictive battery manager blocked the background fetch.
@@ -200,7 +200,7 @@ Android builds can also be told to update installed sources automatically at lau
 
 **Cause.** The manifest was fetched but produced no parseable source list — almost always a truncated URL that still resolved to something.
 
-**What to try.** Re-add the repository using the exact URL, and confirm that [the raw manifest](https://raw.githubusercontent.com/MewtwoOP1/Mewtwo-repo/main/index.json) shows a JSON object with a `sources` array when opened in a browser.
+**What to try.** Re-add the repository using the exact URL, and confirm that [the raw manifest](https://raw.githubusercontent.com/mewtwokun/mewtwo-repo/main/index.json) shows a JSON object with a `sources` array when opened in a browser.
 
 ### Install fails or the source never appears in Installed
 

@@ -78,7 +78,7 @@ Four providers were ported from Raghav source into native CineStream JavaScript,
 ## GitHub PR Requirements
 
 - **Branch**: `feat/raghav-provider-integration` (created from `2cd1750`, preserving unrelated user changes)
-- **PR link**: Will be pushed to `MewtwoOP1/Mewtwo-repo`; opened against `main` (2cd1750)
+- **PR link**: Will be pushed to `mewtwokun/mewtwo-repo`; opened against `main` (2cd1750)
 - **Do not merge**: PR left open; no automatic merge, squash, rebase, or delete
 - **Description**: Contains full inventory table, test results, licensing, and per‑provider implementation notes (see `docs/provider-integration-report.md`)
 - **Version**: `1.1.0` (CineStream extension); `CHANGELOG.md` updated with entry above

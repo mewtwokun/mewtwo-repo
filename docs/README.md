@@ -48,7 +48,7 @@ Repository-level documents live at the root:
 **Mewtwo Repo** publishes 25 JavaScript sources for the [Zangetsu](https://github.com/Spyou/Zangetsu) app. Each source is one self-contained file that the app downloads and runs at runtime. Add one repository URL, then install only the sources you want.
 
 ```text
-https://raw.githubusercontent.com/MewtwoOP1/Mewtwo-repo/main/index.json
+https://raw.githubusercontent.com/mewtwokun/mewtwo-repo/main/index.json
 ```
 
 Thirteen sources need no configuration at all. Eight ship with working defaults. Two accept an optional key that unlocks extra hosts. Two must be configured before they return streams, and one needs your own server. The full breakdown is in the [source catalogue](EXTENSIONS.md); the step-by-step setup is in the [configuration guide](SOURCE_CONFIGURATION.md).

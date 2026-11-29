@@ -33,7 +33,7 @@ No. Install only what you use. They are completely independent of each other. In
 ### What exactly do I paste?
 
 ```text
-https://raw.githubusercontent.com/MewtwoOP1/Mewtwo-repo/main/index.json
+https://raw.githubusercontent.com/mewtwokun/mewtwo-repo/main/index.json
 ```
 
 It must end in `index.json`. A `providers/*.js` URL is a single source, not a repository — pasting one into the *Add repo* dialog will not work.

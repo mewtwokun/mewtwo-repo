@@ -40,7 +40,7 @@ Then answer one question honestly:
 - Verify the URL is exactly:
 
   ```text
-  https://raw.githubusercontent.com/MewtwoOP1/Mewtwo-repo/main/index.json
+  https://raw.githubusercontent.com/mewtwokun/mewtwo-repo/main/index.json
   ```
 
 - Check the app's network permission and any battery-optimisation exemption.
@@ -51,7 +51,7 @@ Then answer one question honestly:
 
 **Cause.** The manifest was fetched but produced no source list — normally a truncated URL that still resolved to something.
 
-**What to try.** Re-add it with the exact URL and confirm that [the raw manifest](https://raw.githubusercontent.com/MewtwoOP1/Mewtwo-repo/main/index.json) contains a `sources` array when opened in a browser.
+**What to try.** Re-add it with the exact URL and confirm that [the raw manifest](https://raw.githubusercontent.com/mewtwokun/mewtwo-repo/main/index.json) contains a `sources` array when opened in a browser.
 
 ### Install fails, or the source never reaches Installed
 

@@ -9,7 +9,7 @@ Everything you need to work on Mewtwo Repo: the layout, the tooling, the provide
 There is nothing to install.
 
 ```bash
-git clone https://github.com/MewtwoOP1/Mewtwo-repo.git
+git clone https://github.com/mewtwokun/mewtwo-repo.git
 cd Mewtwo-repo
 node scripts/check-and-run.mjs
 ```

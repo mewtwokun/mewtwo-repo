@@ -6,7 +6,7 @@ Please **do not open a public issue** for a security problem.
 
 Report it privately through GitHub's private reporting instead:
 
-1. Open the repository on GitHub: <https://github.com/MewtwoOP1/Mewtwo-repo>
+1. Open the repository on GitHub: <https://github.com/mewtwokun/mewtwo-repo>
 2. Click **Security** in the repository header.
 3. Choose **Report a vulnerability** and describe the problem.
 
